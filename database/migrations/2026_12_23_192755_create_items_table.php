@@ -15,8 +15,11 @@ return new class extends Migration
 
         Schema::create('items', function (Blueprint $table) {
             $table->increments('id');
+
             $table->string('name', 50);
             $table->string('type', 50)->index();
+
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();
@@ -27,6 +30,8 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('items');
+        Schema::enableForeignKeyConstraints();
     }
 };

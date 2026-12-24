@@ -15,9 +15,12 @@ return new class extends Migration
 
         Schema::create('games', function (Blueprint $table) {
             $table->increments('id');
+
             $table->string('name', 50)->unique();
             $table->string('region', 30);
             $table->string('region_2', 30)->nullable();
+
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();
@@ -28,6 +31,8 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('games');
+        Schema::enableForeignKeyConstraints();
     }
 };

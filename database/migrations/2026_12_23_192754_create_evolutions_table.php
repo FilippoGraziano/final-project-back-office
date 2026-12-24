@@ -15,6 +15,7 @@ return new class extends Migration
 
         Schema::create('evolutions', function (Blueprint $table) {
             $table->id();
+
             $table->unsignedInteger('pokemon_id');
             $table->foreign('pokemon_id')->references('id')->on('pokemon');
             $table->string('evo_type', 50)->index();
@@ -23,6 +24,8 @@ return new class extends Migration
             $table->string('evo_method')->nullable();
             $table->unsignedInteger('evo_pokemon_id');
             $table->foreign('evo_pokemon_id')->references('id')->on('pokemon');
+
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();

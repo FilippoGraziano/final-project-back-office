@@ -15,6 +15,7 @@ return new class extends Migration
 
         Schema::create('pokemon_game', function (Blueprint $table) {
             $table->increments('id');
+
             $table->unsignedInteger('pokemon_id');
             $table->foreign('pokemon_id')->references('id')->on('pokemon');
             $table->unsignedInteger('game_id');
@@ -22,6 +23,8 @@ return new class extends Migration
             $table->unsignedSmallInteger('pokemon_n_regional');
             $table->string('pokedex_zone', 50)->nullable();
             $table->unique(['pokemon_id', 'game_id', 'pokedex_zone']);
+
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();

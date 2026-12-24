@@ -15,6 +15,7 @@ return new class extends Migration
 
         Schema::create('game_move', function (Blueprint $table) {
             $table->unsignedInteger('game_id');
+
             $table->foreign('game_id')->references('id')->on('games');
             $table->unsignedInteger('move_id');
             $table->foreign('move_id')->references('id')->on('moves');
@@ -27,6 +28,8 @@ return new class extends Migration
             $table->unsignedTinyInteger('mt')->index()->nullable();
             $table->unsignedTinyInteger('mn')->index()->nullable();
             $table->primary(['game_id', 'move_id']);
+
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();

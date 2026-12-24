@@ -15,10 +15,13 @@ return new class extends Migration
 
         Schema::create('pokemon_type', function (Blueprint $table) {
             $table->unsignedInteger('pokemon_id');
+
             $table->foreign('pokemon_id')->references('id')->on('pokemon');
             $table->unsignedInteger('type_id');
             $table->foreign('type_id')->references('id')->on('types');
             $table->primary(['pokemon_id', 'type_id']);
+
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();

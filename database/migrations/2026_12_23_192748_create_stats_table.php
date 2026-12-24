@@ -15,6 +15,7 @@ return new class extends Migration
 
         Schema::create('stats', function (Blueprint $table) {
             $table->increments('id');
+
             $table->unsignedInteger('pokemon_id')->unique();
             $table->foreign('pokemon_id')->references('id')->on('pokemon');
             $table->unsignedSmallInteger('tot_stats')->index();
@@ -24,6 +25,8 @@ return new class extends Migration
             $table->unsignedSmallInteger('sp_attack');
             $table->unsignedSmallInteger('sp_defense');
             $table->unsignedSmallInteger('speed');
+
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();

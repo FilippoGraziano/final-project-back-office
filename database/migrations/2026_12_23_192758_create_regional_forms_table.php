@@ -15,11 +15,14 @@ return new class extends Migration
 
         Schema::create('regional_forms', function (Blueprint $table) {
             $table->id();
+
             $table->unsignedInteger('pokemon_id');
             $table->foreign('pokemon_id')->references('id')->on('pokemon');
             $table->unsignedInteger('regional_pokemon_id');
             $table->foreign('regional_pokemon_id')->references('id')->on('pokemon');
             $table->string('region')->index();
+
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();

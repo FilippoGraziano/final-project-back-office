@@ -15,6 +15,7 @@ return new class extends Migration
 
         Schema::create('pokemon_ability', function (Blueprint $table) {
             $table->unsignedInteger('pokemon_id');
+
             $table->foreign('pokemon_id')->references('id')->on('pokemon');
             $table->unsignedInteger('ability_id');
             $table->foreign('ability_id')->references('id')->on('abilities');
@@ -22,6 +23,8 @@ return new class extends Migration
             $table->boolean('secondary_ability')->default(false);
             $table->boolean('special_ability')->default(false);
             $table->primary(['pokemon_id', 'ability_id']);
+
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();

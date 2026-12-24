@@ -15,11 +15,14 @@ return new class extends Migration
 
         Schema::create('item_game', function (Blueprint $table) {
             $table->unsignedInteger('item_id');
+
             $table->foreign('item_id')->references('id')->on('items');
             $table->unsignedInteger('game_id');
             $table->foreign('game_id')->references('id')->on('games');
             $table->text('effect');
             $table->primary(['item_id', 'game_id']);
+
+            $table->timestamps();
         });
 
         Schema::enableForeignKeyConstraints();
