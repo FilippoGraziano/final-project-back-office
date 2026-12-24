@@ -17,7 +17,8 @@ return new class extends Migration
             $table->increments('id');
 
             $table->string('name', 50);
-            $table->string('type', 50)->index();
+            $table->text('effect');
+            $table->string('category', 50)->index();
 
             $table->timestamps();
         });

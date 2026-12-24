@@ -1,14 +1,9 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-
-    $response = Http::get('https://pokeapi.co/api/v2/move/88/')->json();
-    dd($response);
-
     return view('welcome');
 });
 
