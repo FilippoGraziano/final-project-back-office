@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('types_weaknesses', function (Blueprint $table) {
+            $table->id();
+
+            $table->unsignedInteger('weak_type_id');
+            $table->foreign('weak_type_id')->references('id')->on('types');
+            $table->unsignedInteger('type_id');
+            $table->foreign('type_id')->references('id')->on('types');
+
+            $table->timestamps();
+        });
+
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('types_weaknesses');
+    }
+};

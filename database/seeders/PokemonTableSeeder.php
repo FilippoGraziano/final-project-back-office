@@ -15,10 +15,10 @@ class PokemonTableSeeder extends Seeder
     public function run(): void
     {
 
-        for ($i = 1; $i < 11; $i++) {
+        for ($i = 1; $i < 21; $i++) {
 
-            $response = Http::get('https://pokeapi.co/api/v2/pokemon/' . $i . '/');
-            $responseSpecies = Http::get('https://pokeapi.co/api/v2/pokemon-species/' . $i);
+            $response = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon/' . $i . '/');
+            $responseSpecies = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon-species/' . $i);
             $responseJson = $response->json();
             $responseSpeciesJson = $responseSpecies->json();
 
@@ -46,7 +46,7 @@ class PokemonTableSeeder extends Seeder
                     $englishDescriptions[] = $arr;
                 }
             }
-            $newPokemon->description = $englishDescriptions[0]['flavor_text'];
+            $newPokemon->description = $englishDescriptions[array_key_last($englishDescriptions)]['flavor_text'];
 
             if ($responseSpeciesJson['gender_rate'] == -1) {
                 $newPokemon->male = 0;
@@ -65,6 +65,8 @@ class PokemonTableSeeder extends Seeder
             $newPokemon->image = $responseJson['name'] . '.png';
 
             $newPokemon->save();
+
+            sleep(1);
         }
     }
 }

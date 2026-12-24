@@ -17,7 +17,10 @@ class DatabaseSeeder extends Seeder
     {
         
         $this->call([
-            PokemonTableSeeder::class
+            PokemonTableSeeder::class,
+            TypesTableSeeder::class,
+            AbilitiesTableSeeder::class,
+            GamesTableSeeder::class,
         ]);
 
     }

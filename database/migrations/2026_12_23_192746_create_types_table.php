@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('types', function (Blueprint $table) {
             $table->increments('id');
 
-            $table->string('type', 15)->unique();
+            $table->string('name', 15)->unique();
+            $table->string('color', 7);
 
             $table->timestamps();
         });
