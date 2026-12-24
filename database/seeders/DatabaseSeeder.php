@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             TypesTableSeeder::class,
             AbilitiesTableSeeder::class,
             GamesTableSeeder::class,
+            MovesTableSeeder::class,
         ]);
 
     }
