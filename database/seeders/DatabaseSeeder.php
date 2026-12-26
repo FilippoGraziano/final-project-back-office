@@ -24,6 +24,7 @@ class DatabaseSeeder extends Seeder
             // MovesTableSeeder::class,
             // ItemsTableSeeder::class,
             PokemonTableSeeder::class,
+            EvolutionsTableSeeder::class,
         ]);
 
     }
