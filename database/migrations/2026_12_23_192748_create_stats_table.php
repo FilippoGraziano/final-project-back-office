@@ -19,7 +19,7 @@ return new class extends Migration
             $table->unsignedInteger('pokemon_id')->unique();
             $table->foreign('pokemon_id')->references('id')->on('pokemon');
             $table->unsignedSmallInteger('tot_stats')->index();
-            $table->unsignedSmallInteger('ps');
+            $table->unsignedSmallInteger('hp');
             $table->unsignedSmallInteger('attack');
             $table->unsignedSmallInteger('defense');
             $table->unsignedSmallInteger('sp_attack');

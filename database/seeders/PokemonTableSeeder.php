@@ -6,6 +6,7 @@ use App\Models\Ability;
 use App\Models\Game;
 use App\Models\Move;
 use App\Models\Pokemon;
+use App\Models\Stat;
 use App\Models\Type;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -67,14 +68,14 @@ class PokemonTableSeeder extends Seeder
 
             $newPokemon->save();
 
-            // add type of pokemon
+            // add pokemon types
             // foreach ($response['types'] as $arr) {
             //     $type = Type::where('name', $arr['type']['name'])->first();
 
             //     $newPokemon->types()->attach($type->id);
             // }
 
-            // add ability of pokemon
+            // add pokemon abilities
             // foreach ($response['abilities'] as $arr) {
             //     $ability = Ability::where('name', $arr['ability']['name'])->first();
 
@@ -104,7 +105,7 @@ class PokemonTableSeeder extends Seeder
 
             // }
 
-            // add move of pokemon
+            // add pokemon moves
             // foreach ($response['moves'] as $key => $arr) {
 
             //     $move = Move::where('name', $arr['move']['name'])->first();
@@ -133,6 +134,25 @@ class PokemonTableSeeder extends Seeder
             //         continue;
             //     }
             // }
+
+            // add pokemon stats
+            $totStats = 0;
+            $stats = [];
+            foreach ($response['stats'] as $stat) {
+
+                $totStats += $stat['base_stat'];
+                $stats[$stat['stat']['name']] = $stat['base_stat'];
+
+            }
+            $newPokemon->stats()->create([
+                'tot_stats' => $totStats,
+                'hp' => $stats['hp'],
+                'attack' => $stats['attack'],
+                'defense' => $stats['defense'],
+                'sp_attack' => $stats['special-attack'],
+                'sp_defense' => $stats['special-defense'],
+                'speed' => $stats['speed'],
+            ]);
 
             sleep(1);
         }
