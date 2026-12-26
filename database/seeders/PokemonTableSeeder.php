@@ -105,34 +105,34 @@ class PokemonTableSeeder extends Seeder
             // }
 
             // add move of pokemon
-            foreach ($response['moves'] as $key => $arr) {
+            // foreach ($response['moves'] as $key => $arr) {
 
-                $move = Move::where('name', $arr['move']['name'])->first();
+            //     $move = Move::where('name', $arr['move']['name'])->first();
 
-                foreach ($arr['version_group_details'] as $key2 => $arr2) {
+            //     foreach ($arr['version_group_details'] as $key2 => $arr2) {
 
-                    $game = Game::where('name', $arr2['version_group']['name'])->first();
-                    if (is_null($game)) continue;
+            //         $game = Game::where('name', $arr2['version_group']['name'])->first();
+            //         if (is_null($game)) continue;
 
-                    if ($arr2['move_learn_method']['name'] == 'level-up') {
+            //         if ($arr2['move_learn_method']['name'] == 'level-up') {
 
-                        $newPokemon->moves()->attach($move->id, [
-                        'game_id' => $game->id,
-                        'learning_level' => $arr2['level_learned_at'],
-                        'learning_method' => $arr2['move_learn_method']['name']
-                        ]);
+            //             $newPokemon->moves()->attach($move->id, [
+            //             'game_id' => $game->id,
+            //             'learning_level' => $arr2['level_learned_at'],
+            //             'learning_method' => $arr2['move_learn_method']['name']
+            //             ]);
 
-                        continue;
-                    }
+            //             continue;
+            //         }
 
-                    $newPokemon->moves()->attach($move->id, [
-                        'game_id' => $game->id,
-                        'learning_method' => $arr2['move_learn_method']['name']
-                    ]);
+            //         $newPokemon->moves()->attach($move->id, [
+            //             'game_id' => $game->id,
+            //             'learning_method' => $arr2['move_learn_method']['name']
+            //         ]);
 
-                    continue;
-                }
-            }
+            //         continue;
+            //     }
+            // }
 
             sleep(1);
         }

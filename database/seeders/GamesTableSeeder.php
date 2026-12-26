@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Game;
+use App\Models\Region;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Http;
@@ -38,14 +39,13 @@ class GamesTableSeeder extends Seeder
             if ($response['generation']['name'] == 'generation-viii') $newGame->generation = 8;
             if ($response['generation']['name'] == 'generation-ix') $newGame->generation = 9;
 
-            $newGame->region = $response['regions'][0]['name'];
-            $newGame->region_2 = null;
-            if (count($response['regions']) == 2) {
-                $newGame->region = $response['regions'][1]['name'];
-                $newGame->region_2 = $response['regions'][0]['name'];
-            }
-
             $newGame->save();
+
+            // add regions of game
+            foreach ($response['regions'] as $arr) {
+                $region = Region::where('name', $arr['name'])->first();
+                $newGame->regions()->attach($region->id);
+            }
 
             sleep(1);
         }

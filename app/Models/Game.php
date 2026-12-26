@@ -15,12 +15,12 @@ class Game extends Model
         return $this->belongsToMany(Pokemon::class);
     }
 
-    public function gameMove() {
-        return $this->hasMany(GameMovePivot::class);
+    public function regions() {
+        return $this->belongsToMany(Region::class);
     }
 
-    public function movePokemon() {
-        return $this->hasMany(MovePokemonPivot::class);
+    public function gameMove() {
+        return $this->hasMany(GameMovePivot::class);
     }
 
 }

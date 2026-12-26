@@ -18,8 +18,6 @@ return new class extends Migration
 
             $table->string('name', 50)->unique();
             $table->unsignedTinyInteger('generation')->index();
-            $table->string('region', 30);
-            $table->string('region_2', 30)->nullable();
 
             $table->timestamps();
         });

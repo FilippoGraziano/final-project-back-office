@@ -11,7 +11,7 @@ Route::get('/', function () {
     // dd($pokemon->types);
 
     $response = Http::get('https://pokeapi.co/api/v2/pokemon/1')->json();
-    dd($response['moves'][4]);
+    dd($response);
 
     return view('welcome');
 });
