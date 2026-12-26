@@ -19,4 +19,8 @@ class Game extends Model
         return $this->hasMany(GameMovePivot::class);
     }
 
+    public function movePokemon() {
+        return $this->hasMany(MovePokemonPivot::class);
+    }
+
 }

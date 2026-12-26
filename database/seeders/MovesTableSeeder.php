@@ -14,10 +14,14 @@ class MovesTableSeeder extends Seeder
      */
     public function run(): void
     {
+
+        $movesList = Http::get('https://pokeapi.co/api/v2/move?limit=100')->json()['results']; 
         
-        for ($i = 1; $i < 21; $i++) { 
+        foreach ($movesList as $key => $value) { 
             
-            $response = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/move/' . $i)->json();
+            $responseControll = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/move/' . ($key + 1));
+            if ($responseControll->notFound()) break;
+            $response = $responseControll->json();
 
             $newMove = new Move();
 

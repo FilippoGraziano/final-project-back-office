@@ -1,9 +1,18 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Models\Pokemon;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+
+    // $pokemon = Pokemon::where('id', 20)->first()->load('types');
+    // dd($pokemon->types);
+
+    $response = Http::get('https://pokeapi.co/api/v2/pokemon/1')->json();
+    dd($response['moves'][4]);
+
     return view('welcome');
 });
 

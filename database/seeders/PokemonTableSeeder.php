@@ -2,7 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\Ability;
+use App\Models\Game;
+use App\Models\Move;
 use App\Models\Pokemon;
+use App\Models\Type;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Http;
@@ -17,30 +21,28 @@ class PokemonTableSeeder extends Seeder
 
         for ($i = 1; $i < 21; $i++) {
 
-            $response = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon/' . $i . '/');
-            $responseSpecies = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon-species/' . $i);
-            $responseJson = $response->json();
-            $responseSpeciesJson = $responseSpecies->json();
+            $response = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon/' . $i . '/')->json();
+            $responseSpecies = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon-species/' . $i)->json();
 
             $newPokemon = new Pokemon();
 
-            $newPokemon->name = $responseJson['name'];
-            $newPokemon->height = $responseJson['height'] * 10;
-            $newPokemon->weight = $responseJson['weight'] / 10;
-            $newPokemon->n_international = $responseSpeciesJson['pokedex_numbers'][0]['entry_number'];
+            $newPokemon->name = $response['name'];
+            $newPokemon->height = $response['height'] * 10;
+            $newPokemon->weight = $response['weight'] / 10;
+            $newPokemon->n_international = $responseSpecies['pokedex_numbers'][0]['entry_number'];
 
-            if ($responseSpeciesJson['generation']['name'] == 'generation-i') $newPokemon->generation = 1;
-            if ($responseSpeciesJson['generation']['name'] == 'generation-ii') $newPokemon->generation = 2;
-            if ($responseSpeciesJson['generation']['name'] == 'generation-iii') $newPokemon->generation = 3;
-            if ($responseSpeciesJson['generation']['name'] == 'generation-iv') $newPokemon->generation = 4;
-            if ($responseSpeciesJson['generation']['name'] == 'generation-v') $newPokemon->generation = 5;
-            if ($responseSpeciesJson['generation']['name'] == 'generation-vi') $newPokemon->generation = 6;
-            if ($responseSpeciesJson['generation']['name'] == 'generation-vii') $newPokemon->generation = 7;
-            if ($responseSpeciesJson['generation']['name'] == 'generation-viii') $newPokemon->generation = 8;
-            if ($responseSpeciesJson['generation']['name'] == 'generation-ix') $newPokemon->generation = 9;
+            if ($responseSpecies['generation']['name'] == 'generation-i') $newPokemon->generation = 1;
+            if ($responseSpecies['generation']['name'] == 'generation-ii') $newPokemon->generation = 2;
+            if ($responseSpecies['generation']['name'] == 'generation-iii') $newPokemon->generation = 3;
+            if ($responseSpecies['generation']['name'] == 'generation-iv') $newPokemon->generation = 4;
+            if ($responseSpecies['generation']['name'] == 'generation-v') $newPokemon->generation = 5;
+            if ($responseSpecies['generation']['name'] == 'generation-vi') $newPokemon->generation = 6;
+            if ($responseSpecies['generation']['name'] == 'generation-vii') $newPokemon->generation = 7;
+            if ($responseSpecies['generation']['name'] == 'generation-viii') $newPokemon->generation = 8;
+            if ($responseSpecies['generation']['name'] == 'generation-ix') $newPokemon->generation = 9;
 
             $englishDescriptions = [];
-            foreach ($responseSpecies->json()['flavor_text_entries'] as $arr) {
+            foreach ($responseSpecies['flavor_text_entries'] as $arr) {
 
                 if ($arr['language']['name'] == 'en') {
                     $englishDescriptions[] = $arr;
@@ -48,23 +50,89 @@ class PokemonTableSeeder extends Seeder
             }
             $newPokemon->description = $englishDescriptions[array_key_last($englishDescriptions)]['flavor_text'];
 
-            if ($responseSpeciesJson['gender_rate'] == -1) {
+            if ($responseSpecies['gender_rate'] == -1) {
                 $newPokemon->male = 0;
                 $newPokemon->female = 0;
             } else {
 
-                $femalePercentual = ($responseSpeciesJson['gender_rate'] / 8) * 100;
+                $femalePercentual = ($responseSpecies['gender_rate'] / 8) * 100;
                 $malePercentual = 100 - $femalePercentual;
 
                 $newPokemon->male = $malePercentual;
                 $newPokemon->female = $femalePercentual;
-
             }
 
 
-            $newPokemon->image = $responseJson['name'] . '.png';
+            $newPokemon->image = $response['name'] . '.png';
 
             $newPokemon->save();
+
+            // add type of pokemon
+            // foreach ($response['types'] as $arr) {
+            //     $type = Type::where('name', $arr['type']['name'])->first();
+
+            //     $newPokemon->types()->attach($type->id);
+            // }
+
+            // add ability of pokemon
+            // foreach ($response['abilities'] as $arr) {
+            //     $ability = Ability::where('name', $arr['ability']['name'])->first();
+
+            //     if ($arr['slot'] == 1) {
+            //         $newPokemon->abilities()->attach($ability->id, [
+            //             'primary_ability' => true,
+            //             'secondary_ability' => false,
+            //             'special_ability' => false,
+            //         ]);
+            //     }
+
+            //     if ($arr['slot'] == 2) {
+            //         $newPokemon->abilities()->attach($ability->id, [
+            //             'primary_ability' => false,
+            //             'secondary_ability' => true,
+            //             'special_ability' => false,
+            //         ]);
+            //     }
+
+            //     if ($arr['is_hidden']) {
+            //         $newPokemon->abilities()->attach($ability->id, [
+            //             'primary_ability' => false,
+            //             'secondary_ability' => false,
+            //             'special_ability' => true,
+            //         ]);
+            //     }
+
+            // }
+
+            // add move of pokemon
+            foreach ($response['moves'] as $key => $arr) {
+
+                $move = Move::where('name', $arr['move']['name'])->first();
+
+                foreach ($arr['version_group_details'] as $key2 => $arr2) {
+
+                    $game = Game::where('name', $arr2['version_group']['name'])->first();
+                    if (is_null($game)) continue;
+
+                    if ($arr2['move_learn_method']['name'] == 'level-up') {
+
+                        $newPokemon->moves()->attach($move->id, [
+                        'game_id' => $game->id,
+                        'learning_level' => $arr2['level_learned_at'],
+                        'learning_method' => $arr2['move_learn_method']['name']
+                        ]);
+
+                        continue;
+                    }
+
+                    $newPokemon->moves()->attach($move->id, [
+                        'game_id' => $game->id,
+                        'learning_method' => $arr2['move_learn_method']['name']
+                    ]);
+
+                    continue;
+                }
+            }
 
             sleep(1);
         }

@@ -14,14 +14,15 @@ class GamesTableSeeder extends Seeder
      */
     public function run(): void
     {
-        $responseList = Http::get('https://pokeapi.co/api/v2/version-group/')->json();
-        $iterations = count($responseList['results']) + 1;
+        $gamesList = Http::get('https://pokeapi.co/api/v2/version-group?limit=32')->json()['results'];
 
-        for ($i = 1; $i < $iterations; $i++) {
+        foreach ($gamesList as $key => $value) {
 
-            $response = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/version-group/' . $i)->json();
+            $responseControll = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/version-group/' . ($key + 1));
+            if ($responseControll->notFound()) break;
+            $response = $responseControll->json();
 
-            if ($response['name'] == 'colosseum' || $response['name'] == 'xd') continue;
+            if (count($response['regions']) == 0) continue;
 
             $newGame = new Game();
 

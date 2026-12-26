@@ -27,7 +27,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('accuracy');
             $table->unsignedTinyInteger('mt')->index()->nullable();
             $table->unsignedTinyInteger('mn')->index()->nullable();
-            $table->primary(['game_id', 'move_id']);
+            $table->primary(['game_id', 'move_id', 'type_id']);
 
             $table->timestamps();
         });

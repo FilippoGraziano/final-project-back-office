@@ -13,16 +13,17 @@ return new class extends Migration
     {
         Schema::disableForeignKeyConstraints();
 
-        Schema::create('pokemon_ability', function (Blueprint $table) {
+        Schema::create('move_pokemon', function (Blueprint $table) {
+            $table->increments('id');
+        
+            $table->unsignedInteger('move_id');
+            $table->foreign('move_id')->references('id')->on('moves');
             $table->unsignedInteger('pokemon_id');
-
             $table->foreign('pokemon_id')->references('id')->on('pokemon');
-            $table->unsignedInteger('ability_id');
-            $table->foreign('ability_id')->references('id')->on('abilities');
-            $table->boolean('primary_ability')->default(true);
-            $table->boolean('secondary_ability')->default(false);
-            $table->boolean('special_ability')->default(false);
-            $table->primary(['pokemon_id', 'ability_id']);
+            $table->unsignedInteger('game_id');
+            $table->foreign('game_id')->references('id')->on('games');
+            $table->unsignedTinyInteger('learning_level')->index()->nullable();
+            $table->string('learning_method', 80);
 
             $table->timestamps();
         });
@@ -35,6 +36,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('pokemon_ability');
+        Schema::dropIfExists('move_pokemon');
     }
 };

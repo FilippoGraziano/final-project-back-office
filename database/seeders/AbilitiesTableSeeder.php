@@ -15,9 +15,13 @@ class AbilitiesTableSeeder extends Seeder
     public function run(): void
     {
         
-        for ($i = 1; $i < 11; $i++ ) {
+        $abilitiesList = Http::get('https://pokeapi.co/api/v2/ability?limit=100')->json()['results'];
 
-            $response = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/ability/' . $i)->json();
+        foreach ($abilitiesList as $key => $value) {
+
+            $responseControll = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/ability/' . ($key + 1));
+            if ($responseControll->notFound()) break;
+            $response = $responseControll->json();
 
             $newAbility = new Ability();
 

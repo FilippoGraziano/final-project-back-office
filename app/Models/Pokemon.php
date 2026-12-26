@@ -27,11 +27,15 @@ class Pokemon extends Model
     }
 
     public function abilities() {
-        return $this->belongsToMany(Ability::class);
+        return $this->belongsToMany(Ability::class, 'ability_pokemon')
+            ->withPivot('primary_ability', 'secondary_ability', 'special_ability')
+            ->withTimestamps();
     }
 
     public function moves() {
-        return $this->belongsToMany(Move::class);
+        return $this->belongsToMany(Move::class, 'move_pokemon')
+            ->withPivot('id', 'game_id', 'learning_level', 'learning_method')
+            ->withTimestamps();
     }
 
     public function games() {
