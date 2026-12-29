@@ -15,9 +15,13 @@ class ItemsTableSeeder extends Seeder
     public function run(): void
     {
         
-        for ($i = 1; $i < 11; $i++) { 
+        $itemList = Http::get('https://pokeapi.co/api/v2/evolution-chain?limit=100')->json()['results'];
+
+        foreach ($itemList as $key => $value) { 
             
-            $response = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/item/' . $i)->json();
+            $responseControll = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/item/' . ($key + 1));
+            if ($responseControll->notFound()) break;
+            $response = $responseControll->json();
 
             $newItem = new Item();
 

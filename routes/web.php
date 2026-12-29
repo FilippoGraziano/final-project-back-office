@@ -10,7 +10,7 @@ Route::get('/', function () {
     // $pokemon = Pokemon::where('id', 20)->first()->load('types');
     // dd($pokemon->types);
 
-    $response = Http::get('https://pokeapi.co/api/v2/evolution-chain/26/')->json();
+    $response = Http::get('https://pokeapi.co/api/v2/evolution-chain/1/')->json();
     dd($response['chain']);
 
     return view('welcome');

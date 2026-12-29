@@ -14,15 +14,11 @@ return new class extends Migration
         Schema::disableForeignKeyConstraints();
 
         Schema::create('evolutions', function (Blueprint $table) {
-            $table->id();
+            $table->increments('id');
 
             $table->unsignedInteger('pokemon_id');
             $table->foreign('pokemon_id')->references('id')->on('pokemon');
-            $table->string('evo_method', 50)->index();
-            $table->unsignedInteger('item_id')->nullable();
-            $table->foreign('item_id')->references('id')->on('items');
-            $table->string('condition', 30)->nullable();
-            $table->string('condition_2', 30)->nullable();
+
             $table->unsignedInteger('evo_pokemon_id');
             $table->foreign('evo_pokemon_id')->references('id')->on('pokemon');
 
@@ -37,6 +33,8 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('evolutions');
+        Schema::enableForeignKeyConstraints();
     }
 };

@@ -11,8 +11,8 @@ class Evolution extends Model
         return $this->belongsTo(Pokemon::class);
     }
 
-    public function item() {
-        return $this->belongsTo(Item::class);
+    public function evoDetails() {
+        return $this->hasMany(EvoDetail::class);
     }
 
 }

@@ -19,6 +19,10 @@ class Game extends Model
         return $this->belongsToMany(Region::class);
     }
 
+    public function evoDetails() {
+        return $this->hasMany(EvoDetail::class);
+    }
+
     public function gameMove() {
         return $this->hasMany(GameMovePivot::class);
     }

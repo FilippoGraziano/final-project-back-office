@@ -35,6 +35,8 @@ return new class extends Migration
      */
     public function down(): void
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('game_pokemon');
+        Schema::enableForeignKeyConstraints();
     }
 };

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Evolution;
+use App\Models\Game;
 use App\Models\Item;
 use App\Models\Pokemon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -27,42 +28,230 @@ class EvolutionsTableSeeder extends Seeder
 
             $firstEvo = $response['chain']['evolves_to'];
             $pokemon1 = Pokemon::where('name', $response['chain']['species']['name'])->first();
-            $evoPokemon1 = Pokemon::where('name', $firstEvo['species']['name'])->first();
-            foreach ($firstEvo as $key2 => $arr) {
+            foreach ($firstEvo as $firstArr) {
 
-                $evoDetails = $arr['evolution_details'][0];
-                if ($evoDetails['trigger']['name'] == 'use-item') {
+                $evoPokemon1 = Pokemon::where('name', $firstArr['species']['name'])->first();
+                $secondEvo = $firstArr['evolves_to'];
+                if (count($secondEvo) != 0) {
 
-                    $item = Item::where('name', $evoDetails['item']['name'])->first();
+                    foreach ($secondEvo as $secondArr) {
 
-                    $evolution1 = Evolution::create([
-                        'pokemon_id' => $pokemon1->id,
-                        'evo_method' => $response['chain']['evolves_to'],
-                        'item_id' => $item->id,
-                        'evo_pokemon_id' => $evoPokemon1->id,
+                        $evoPokemon2 = Pokemon::where('name', $secondArr['species']['name'])->first();
+                        $thirdEvo = $secondArr['evolves_to'];
+                        if (count($thirdEvo) != 0) {
 
-                    ]);
-                } else if ($evoDetails['trigger']['name'] == 'trade' && !is_null($evoDetails['held_item'])) {
+                            foreach ($thirdEvo as $thirdArr) {
 
-                    $heldItem = Item::where('name', $evoDetails['held_item']['name'])->first();
+                                $evoPokemon3 = Pokemon::where('name', $thirdArr['species']['name'])->first();
 
-                    $evolution1 = Evolution::create([
-                        'pokemon_id' => $pokemon1->id,
-                        'evo_method' => $response['chain']['evolves_to'],
-                        'item_id' => 0,
-                        'evo_pokemon_id' => $evoPokemon1->id,
-                    ]);
-                } else {
+                                $newEvolution3 = new Evolution();
+                                $newEvolution3->pokemon_id = $evoPokemon2->id;
+                                $newEvolution3->evo_pokemon_id = $evoPokemon3->id;
+                                $newEvolution3->save();
 
-                    $evolution1 = Evolution::create([
-                        'pokemon_id' => $pokemon1->id,
-                        'evo_method' => $response['chain']['evolves_to'],
-                        'item_id' => null,
-                        'evo_pokemon_id' => $evoPokemon1->id,
-                    ]);
+                                $evoDetails3 = $thirdArr['evolution_details'];
+                                foreach ($evoDetails3 as $arr2) {
+
+                                    $evoDetailsValue = [];
+                                    foreach ($arr2 as $key2 => $value2) {
+
+                                        if ($key2 == 'version_group') {
+
+                                            $game = Game::where('name', $value2['name'])->first();
+
+                                            $evoDetailsValue['game_id'] = $game->id;
+                                            continue;
+                                        }
+
+                                        if (!is_null($value2) && ($key2 == 'item' || $key2 == 'held_item')) {
+
+                                            $item = Item::where('name', $value2['name'])->first();
+
+                                            $evoDetailsValue[$key2] = $item->id;
+                                            continue;
+                                        }
+
+                                        if (is_array($value2) && array_key_first($value2) == 'name') {
+
+                                            $evoDetailsValue[$key2] = $value2['name'];
+                                            continue;
+                                        }
+
+                                        if (is_array($value2) && $key2 == 'allowed_natures') {
+
+                                            $natures = '';
+                                            foreach ($value2 as $key3 => $value3) {
+
+                                                $lastKey = array_key_last($value2);
+
+                                                if ($key3 == $lastKey) {
+                                                    $natures .= $value3['name'];
+                                                }
+
+                                                $natures .= $value3['name'] . ', ';
+                                            }
+
+                                            $evoDetailsValue[$key2] = $natures;
+                                            continue;
+                                        }
+
+                                        if (!is_null($value2) && $key2 == 'condition_expression') {
+                                            $evoDetailsValue['evolution_chance'] = $value2['percentage_chance'];
+                                            continue;
+                                        }
+
+                                        if (!is_null($value2) || $value2 !== false) {
+
+                                            $evoDetailsValue[$key2] = $value2;
+
+                                            continue;
+                                        }
+
+                                        continue;
+                                    }
+                                    $newEvolution3->evoDetails()->create($evoDetailsValue);
+                                }
+                            }
+                        }
+
+                        $newEvolution2 = new Evolution();
+                        $newEvolution2->pokemon_id = $evoPokemon1->id;
+                        $newEvolution2->evo_pokemon_id = $evoPokemon2->id;
+                        $newEvolution2->save();
+
+                        $evoDetails2 = $secondArr['evolution_details'];
+                        foreach ($evoDetails2 as $arr2) {
+
+                            $evoDetailsValue = [];
+                            foreach ($arr2 as $key2 => $value2) {
+
+                                if ($key2 == 'version_group') {
+
+                                    $game = Game::where('name', $value2['name'])->first();
+
+                                    $evoDetailsValue['game_id'] = $game->id;
+                                    continue;
+                                }
+
+                                if (!is_null($value2) && ($key2 == 'item' || $key2 == 'held_item')) {
+
+                                    $item = Item::where('name', $value2['name'])->first();
+
+                                    $evoDetailsValue[$key2] = $item->id;
+                                    continue;
+                                }
+
+                                if (is_array($value2) && array_key_first($value2) == 'name') {
+
+                                    $evoDetailsValue[$key2] = $value2['name'];
+                                    continue;
+                                }
+
+                                if (is_array($value2) && $key2 == 'allowed_natures') {
+
+                                    $natures = '';
+                                    foreach ($value2 as $key3 => $value3) {
+
+                                        $lastKey = array_key_last($value2);
+
+                                        if ($key3 == $lastKey) {
+                                            $natures .= $value3['name'];
+                                        }
+
+                                        $natures .= $value3['name'] . ', ';
+                                    }
+
+                                    $evoDetailsValue[$key2] = $natures;
+                                    continue;
+                                }
+
+                                if (!is_null($value2) && $key2 == 'condition_expression') {
+                                    $evoDetailsValue['evolution_chance'] = $value2['percentage_chance'];
+                                    continue;
+                                }
+
+                                if (!is_null($value2) || $value2 !== false) {
+
+                                    $evoDetailsValue[$key2] = $value2;
+
+                                    continue;
+                                }
+
+                                continue;
+                            }
+                            $newEvolution2->evoDetails()->create($evoDetailsValue);
+                        }
+                    }
+                }
+
+                $newEvolution = new Evolution();
+                $newEvolution->pokemon_id = $pokemon1->id;
+                $newEvolution->evo_pokemon_id = $evoPokemon1->id;
+                $newEvolution->save();
+
+                $evoDetails = $firstArr['evolution_details'];
+                foreach ($evoDetails as $arr2) {
+
+                    $evoDetailsValue = [];
+                    foreach ($arr2 as $key2 => $value2) {
+
+                        if ($key2 == 'version_group') {
+
+                            $game = Game::where('name', $value2['name'])->first();
+
+                            $evoDetailsValue['game_id'] = $game->id;
+                            continue;
+                        }
+
+                        if (!is_null($value2) && ($key2 == 'item' || $key2 == 'held_item')) {
+
+                            $item = Item::where('name', $value2['name'])->first();
+
+                            $evoDetailsValue[$key2] = $item->id;
+                            continue;
+                        }
+
+                        if (is_array($value2) && array_key_first($value2) == 'name') {
+
+                            $evoDetailsValue[$key2] = $value2['name'];
+                            continue;
+                        }
+
+                        if (is_array($value2) && $key2 == 'allowed_natures') {
+
+                            $natures = '';
+                            foreach ($value2 as $key3 => $value3) {
+
+                                $lastKey = array_key_last($value2);
+
+                                if ($key3 == $lastKey) {
+                                    $natures .= $value3['name'];
+                                }
+
+                                $natures .= $value3['name'] . ', ';
+                            }
+
+                            $evoDetailsValue[$key2] = $natures;
+                            continue;
+                        }
+
+                        if (!is_null($value2) && $key2 == 'condition_expression') {
+                            $evoDetailsValue['evolution_chance'] = $value2['percentage_chance'];
+                            continue;
+                        }
+
+                        if (!is_null($value2) || $value2 !== false) {
+
+                            $evoDetailsValue[$key2] = $value2;
+
+                            continue;
+                        }
+
+                        continue;
+                    }
+                    $newEvolution->evoDetails()->create($evoDetailsValue);
                 }
             }
-
 
             sleep(1);
         }
