@@ -100,7 +100,7 @@ class EvolutionsTableSeeder extends Seeder
                                             continue;
                                         }
 
-                                        if (!is_null($value2) || $value2 !== false) {
+                                        if (!is_null($value2) || $value2) {
 
                                             $evoDetailsValue[$key2] = $value2;
 
@@ -170,7 +170,7 @@ class EvolutionsTableSeeder extends Seeder
                                     continue;
                                 }
 
-                                if (!is_null($value2) || $value2 !== false) {
+                                if (!is_null($value2) || $value2) {
 
                                     $evoDetailsValue[$key2] = $value2;
 
@@ -240,7 +240,7 @@ class EvolutionsTableSeeder extends Seeder
                             continue;
                         }
 
-                        if (!is_null($value2) || $value2 !== false) {
+                        if (!is_null($value2) || $value2) {
 
                             $evoDetailsValue[$key2] = $value2;
 

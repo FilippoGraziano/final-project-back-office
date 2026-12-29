@@ -19,11 +19,11 @@ class DatabaseSeeder extends Seeder
         $this->call([
             // TypesTableSeeder::class,
             // AbilitiesTableSeeder::class,
-            RegionsTableSeeder::class,
-            GamesTableSeeder::class,
+            // RegionsTableSeeder::class,
+            // GamesTableSeeder::class,
             // MovesTableSeeder::class,
-            ItemsTableSeeder::class,
-            PokemonTableSeeder::class,
+            // ItemsTableSeeder::class,
+            // PokemonTableSeeder::class,
             EvolutionsTableSeeder::class,
         ]);
 
