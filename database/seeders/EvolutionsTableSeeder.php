@@ -18,7 +18,7 @@ class EvolutionsTableSeeder extends Seeder
     public function run(): void
     {
 
-        $evosList = Http::get('https://pokeapi.co/api/v2/evolution-chain/')->json()['results'];
+        $evosList = Http::get('https://pokeapi.co/api/v2/evolution-chain?limit=50')->json()['results'];
 
         foreach ($evosList as $key => $value) {
 

@@ -20,10 +20,15 @@ class PokemonTableSeeder extends Seeder
     public function run(): void
     {
 
-        for ($i = 1; $i < 21; $i++) {
+        $pokemonList = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon?limit=50')->json()['results'];
 
-            $response = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon/' . $i . '/')->json();
-            $responseSpecies = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon-species/' . $i)->json();
+        foreach ($pokemonList as $key => $value) {
+
+            $responseControll = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon/' . ($key + 1));
+            $responseSpeciesControll = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon-species/' . ($key + 1));
+            if ($responseControll->notFound() || $responseSpeciesControll->notFound()) break;
+            $response = $responseControll->json();
+            $responseSpecies = $responseSpeciesControll->json();
 
             $newPokemon = new Pokemon();
 
