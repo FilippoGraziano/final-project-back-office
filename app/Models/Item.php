@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Item extends Model
 {
     
-    public function games() {
-        return $this->belongsToMany(Game::class);
+    public function gamesGroups() {
+        return $this->belongsToMany(GameGroup::class);
     }
 
     public function evoDetail() {

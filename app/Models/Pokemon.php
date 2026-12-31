@@ -38,8 +38,8 @@ class Pokemon extends Model
             ->withTimestamps();
     }
 
-    public function games() {
-        return $this->belongsToMany(Game::class);
+    public function gamesGroups() {
+        return $this->belongsToMany(GameGroup::class);
     }
 
 }

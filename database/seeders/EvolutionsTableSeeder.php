@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Evolution;
 use App\Models\Game;
+use App\Models\GameGroup;
 use App\Models\Item;
 use App\Models\Pokemon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -57,7 +58,7 @@ class EvolutionsTableSeeder extends Seeder
 
                                         if ($key2 == 'version_group') {
 
-                                            $game = Game::where('name', $value2['name'])->first();
+                                            $game = GameGroup::where('name', $value2['name'])->first();
 
                                             $evoDetailsValue['game_id'] = $game->id;
                                             continue;
@@ -127,7 +128,7 @@ class EvolutionsTableSeeder extends Seeder
 
                                 if ($key2 == 'version_group') {
 
-                                    $game = Game::where('name', $value2['name'])->first();
+                                    $game = GameGroup::where('name', $value2['name'])->first();
 
                                     $evoDetailsValue['game_id'] = $game->id;
                                     continue;
@@ -197,7 +198,7 @@ class EvolutionsTableSeeder extends Seeder
 
                         if ($key2 == 'version_group') {
 
-                            $game = Game::where('name', $value2['name'])->first();
+                            $game = GameGroup::where('name', $value2['name'])->first();
 
                             $evoDetailsValue['game_id'] = $game->id;
                             continue;

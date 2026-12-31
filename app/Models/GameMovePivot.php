@@ -10,8 +10,8 @@ class GameMovePivot extends Model
 
     protected $table = 'game_move';
 
-    public function game() {
-        return $this->belongsTo(Game::class);
+    public function gameGroups() {
+        return $this->belongsTo(GameGroup::class);
     }
 
     public function move() {

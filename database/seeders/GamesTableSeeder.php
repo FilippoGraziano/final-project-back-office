@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Game;
+use App\Models\GameGroup;
 use App\Models\Region;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -25,7 +26,7 @@ class GamesTableSeeder extends Seeder
 
             if (count($response['regions']) == 0) continue;
 
-            $newGame = new Game();
+            $newGame = new GameGroup();
 
             $newGame->name = $response['name'];
 

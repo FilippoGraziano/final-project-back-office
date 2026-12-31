@@ -17,8 +17,8 @@ class EvoDetail extends Model
         return $this->belongsTo(Item::class);
     }
 
-    public function games() {
-        return $this->belongsTo(Game::class);
+    public function gamesGroups() {
+        return $this->belongsTo(GameGroup::class);
     }
 
 }
