@@ -18,7 +18,7 @@ return new class extends Migration
 
             $table->foreign('item_id')->references('id')->on('items');
             $table->unsignedInteger('game_id');
-            $table->foreign('game_id')->references('id')->on('games');
+            $table->foreign('game_id')->references('id')->on('games_groups');
             $table->text('description');
             $table->primary(['item_id', 'game_id']);
 

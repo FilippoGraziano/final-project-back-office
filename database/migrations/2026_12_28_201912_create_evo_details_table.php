@@ -16,7 +16,7 @@ return new class extends Migration
             $table->increments('id');
 
             $table->unsignedInteger('game_id')->nullable();
-            $table->foreign('game_id')->references('id')->on('games');
+            $table->foreign('game_id')->references('id')->on('games_groups');
             $table->unsignedInteger('evolution_id')->nullable();
             $table->foreign('evolution_id')->references('id')->on('evolutions');
 

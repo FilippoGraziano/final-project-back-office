@@ -21,7 +21,7 @@ return new class extends Migration
             $table->unsignedInteger('pokemon_id');
             $table->foreign('pokemon_id')->references('id')->on('pokemon');
             $table->unsignedInteger('game_id');
-            $table->foreign('game_id')->references('id')->on('games');
+            $table->foreign('game_id')->references('id')->on('games_groups');
             $table->unsignedTinyInteger('learning_level')->index()->nullable();
             $table->string('learning_method', 80);
 

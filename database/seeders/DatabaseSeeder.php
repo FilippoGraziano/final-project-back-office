@@ -20,11 +20,12 @@ class DatabaseSeeder extends Seeder
             // TypesTableSeeder::class,
             // AbilitiesTableSeeder::class,
             // RegionsTableSeeder::class,
-            // GamesTableSeeder::class,
+            GamesTableSeeder::class,
+            // GamesGroupsTableSeeder::class,
             // MovesTableSeeder::class,
             // ItemsTableSeeder::class,
-            PokemonTableSeeder::class,
-            EvolutionsTableSeeder::class,
+            // PokemonTableSeeder::class,
+            // EvolutionsTableSeeder::class,
         ]);
 
     }

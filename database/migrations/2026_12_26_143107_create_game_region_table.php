@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedInteger('region_id');
             $table->foreign('region_id')->references('id')->on('regions');
             $table->unsignedInteger('game_id');
-            $table->foreign('game_id')->references('id')->on('games');
+            $table->foreign('game_id')->references('id')->on('games_groups');
             $table->primary(['region_id', 'game_id']);
 
             $table->timestamps();

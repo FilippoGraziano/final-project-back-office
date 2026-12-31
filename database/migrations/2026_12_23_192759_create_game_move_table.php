@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('game_move', function (Blueprint $table) {
             $table->unsignedInteger('game_id');
 
-            $table->foreign('game_id')->references('id')->on('games');
+            $table->foreign('game_id')->references('id')->on('games_groups');
             $table->unsignedInteger('move_id');
             $table->foreign('move_id')->references('id')->on('moves');
             $table->unsignedInteger('type_id')->index();
