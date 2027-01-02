@@ -9,4 +9,8 @@ class Location extends Model
     public function region() {
         return $this->belongsTo(Region::class);
     }
+
+    public function locationAreas() {
+        return $this->hasMany(LocationArea::class);
+    }
 }

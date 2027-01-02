@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             // TypesTableSeeder::class,
             // AbilitiesTableSeeder::class,
             RegionsTableSeeder::class,
+            LocationAreasTableSeeder::class,
             // GamesTableSeeder::class,
             // GamesGroupsTableSeeder::class,
             // MovesTableSeeder::class,

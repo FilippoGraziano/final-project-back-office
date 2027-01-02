@@ -158,6 +158,8 @@ class PokemonTableSeeder extends Seeder
             //     'speed' => $stats['speed'],
             // ]);
 
+            // add pokemon locations
+
             sleep(1);
         }
     }

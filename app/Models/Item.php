@@ -11,7 +11,7 @@ class Item extends Model
         return $this->belongsToMany(GameGroup::class);
     }
 
-    public function evoDetail() {
+    public function evoDetails() {
         return $this->hasMany(Evolution::class);
     }
 
