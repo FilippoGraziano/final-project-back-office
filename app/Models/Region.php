@@ -11,4 +11,8 @@ class Region extends Model
         return $this->belongsToMany(GameGroup::class);
     }
 
+    public function locations() {
+        return $this->hasMany(Location::class);
+    }
+
 }

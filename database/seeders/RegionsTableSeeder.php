@@ -17,14 +17,25 @@ class RegionsTableSeeder extends Seeder
         
         $regionsLists = Http::get('https://pokeapi.co/api/v2/region/')->json()['results'];
 
-        foreach ($regionsLists as $key => $region) {
+        foreach ($regionsLists as $key => $value) {
             
+            $response = Http::retry(3, 1000)->get($value['url'])->json();
+
             $newRegion = new Region();
 
-            $newRegion->name = $region['name'];
-
+            $newRegion->name = $response['name'];
+            
             $newRegion->save();
 
+            foreach ($response['locations'] as $key2 => $location) {
+
+                $newRegion->locations()->create([
+                    'name' => $location['name']
+                ]);
+
+            }
+
+            sleep(1);
         }
 
     }

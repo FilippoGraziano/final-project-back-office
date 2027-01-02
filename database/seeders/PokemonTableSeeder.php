@@ -21,14 +21,13 @@ class PokemonTableSeeder extends Seeder
     {
 
         $pokemonList = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon?limit=50')->json()['results'];
+        $pokemonSpeciesList = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon-species?limit=50')->json()['results'];
 
-        foreach ($pokemonList as $key => $value) {
+        foreach ($pokemonList as $key => $valueA) {
+            $valueB = $pokemonSpeciesList[$key];
 
-            $responseControll = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon/' . ($key + 1));
-            $responseSpeciesControll = Http::retry(3, 1000)->get('https://pokeapi.co/api/v2/pokemon-species/' . ($key + 1));
-            if ($responseControll->notFound() || $responseSpeciesControll->notFound()) break;
-            $response = $responseControll->json();
-            $responseSpecies = $responseSpeciesControll->json();
+            $response = Http::retry(3, 1000)->get($valueA['url'])->json();
+            $responseSpecies = Http::retry(3, 1000)->get($valueB['url'])->json();
 
             $newPokemon = new Pokemon();
 
